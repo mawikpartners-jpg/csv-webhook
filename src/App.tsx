@@ -135,7 +135,7 @@ function App() {
                 className="h-32 w-auto object-contain drop-shadow-2xl"
               />
             </div>
-            <h1 className="text-2xl font-bold text-amber-500 mb-2">
+            <h1 className="text-2xl font-bold mb-2" style={{ color: '#f1c876' }}>
               Prześlij plik CSV z leadami i wystartuj scenariusz
             </h1>
             <div className="text-gray-300 text-sm space-y-1">
@@ -157,9 +157,9 @@ function App() {
               <button
                 onClick={handleButtonClick}
                 disabled={startingScenario}
-                className="w-full border-2 border-dashed border-gray-600 rounded-xl p-8 hover:border-amber-500 hover:bg-gray-700/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
+                className="w-full border-2 border-dashed border-gray-600 rounded-xl p-8 hover:border-[#f1c876] hover:bg-gray-700/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
               >
-                <Upload className="w-12 h-12 text-gray-500 group-hover:text-amber-500 mx-auto mb-3 transition-colors" />
+                <Upload className="w-12 h-12 text-gray-500 group-hover:text-[#f1c876] mx-auto mb-3 transition-colors" />
                 <p className="text-gray-200 font-medium mb-1">
                   Kliknij aby wybrać plik
                 </p>
@@ -171,7 +171,7 @@ function App() {
               {selectedFile && (
                 <div className="mt-4 p-4 bg-gray-700 border border-gray-600 rounded-lg flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <FileText className="w-5 h-5 text-amber-500" />
+                    <FileText className="w-5 h-5 text-[#f1c876]" />
                     <div>
                       <p className="text-sm font-medium text-gray-100">
                         {selectedFile.name}
@@ -189,12 +189,12 @@ function App() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-gray-300">Przesyłanie...</span>
-                  <span className="text-amber-500 font-medium">{uploadProgress}%</span>
+                  <span className="font-medium" style={{ color: '#f1c876' }}>{uploadProgress}%</span>
                 </div>
                 <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-amber-600 to-amber-500 transition-all duration-300 ease-out"
-                    style={{ width: `${uploadProgress}%` }}
+                    className="h-full transition-all duration-300 ease-out"
+                    style={{ width: `${uploadProgress}%`, background: '#f1c876' }}
                   />
                 </div>
               </div>
@@ -204,9 +204,10 @@ function App() {
               <div
                 className={`p-4 rounded-lg border flex items-start space-x-3 ${
                   status.type === 'success'
-                    ? 'bg-amber-950/30 border-amber-700 text-amber-300'
+                    ? 'bg-yellow-950/30 border-yellow-700/50 text-yellow-200'
                     : 'bg-red-950/30 border-red-700 text-red-300'
                 }`}
+                style={status.type === 'success' ? { borderColor: '#f1c876', color: '#f1c876' } : {}}
               >
                 {status.type === 'success' ? (
                   <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
@@ -220,7 +221,13 @@ function App() {
             <button
               onClick={handleStartScenario}
               disabled={!selectedFile || startingScenario}
-              className="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-black font-semibold py-3 px-6 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-lg shadow-amber-900/50"
+              className="w-full text-black font-semibold py-3 px-6 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-lg"
+              style={{
+                background: '#f1c876',
+                boxShadow: '0 10px 15px -3px rgba(241, 200, 118, 0.3), 0 4px 6px -4px rgba(241, 200, 118, 0.3)'
+              }}
+              onMouseEnter={(e) => !(!selectedFile || startingScenario) && (e.currentTarget.style.background = '#e5ba68')}
+              onMouseLeave={(e) => e.currentTarget.style.background = '#f1c876'}
             >
               {startingScenario ? (
                 <>
@@ -243,7 +250,8 @@ function App() {
             href="https://procesflow.pl/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-amber-500 hover:text-amber-400 hover:underline"
+            className="hover:underline"
+            style={{ color: '#f1c876' }}
           >
             Procesflow
           </a>
