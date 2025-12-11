@@ -124,21 +124,21 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="bg-gray-800 rounded-2xl shadow-2xl border border-gray-700 p-8">
           <div className="text-center mb-8">
             <div className="flex justify-center mb-6">
               <img
                 src="/image.png"
                 alt="Logo"
-                className="h-32 w-auto object-contain drop-shadow-lg"
+                className="h-32 w-auto object-contain drop-shadow-2xl"
               />
             </div>
-            <h1 className="text-2xl font-bold text-gray-800 mb-2">
+            <h1 className="text-2xl font-bold text-amber-500 mb-2">
               Prześlij plik CSV z leadami i wystartuj scenariusz
             </h1>
-            <div className="text-gray-600 text-sm space-y-1">
+            <div className="text-gray-300 text-sm space-y-1">
               <p>1. Wybierz plik CSV do przesłania (maksymalnie 10MB)</p>
               <p>2. Kliknij przycisk "Wystartuj scenariusz"</p>
             </div>
@@ -157,26 +157,26 @@ function App() {
               <button
                 onClick={handleButtonClick}
                 disabled={startingScenario}
-                className="w-full border-2 border-dashed border-gray-300 rounded-xl p-8 hover:border-blue-500 hover:bg-blue-50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
+                className="w-full border-2 border-dashed border-gray-600 rounded-xl p-8 hover:border-amber-500 hover:bg-gray-700/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
               >
-                <Upload className="w-12 h-12 text-gray-400 group-hover:text-blue-500 mx-auto mb-3 transition-colors" />
-                <p className="text-gray-700 font-medium mb-1">
+                <Upload className="w-12 h-12 text-gray-500 group-hover:text-amber-500 mx-auto mb-3 transition-colors" />
+                <p className="text-gray-200 font-medium mb-1">
                   Kliknij aby wybrać plik
                 </p>
-                <p className="text-gray-500 text-sm">
+                <p className="text-gray-400 text-sm">
                   lub przeciągnij i upuść plik tutaj
                 </p>
               </button>
 
               {selectedFile && (
-                <div className="mt-4 p-4 bg-gray-50 rounded-lg flex items-center justify-between">
+                <div className="mt-4 p-4 bg-gray-700 border border-gray-600 rounded-lg flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <FileText className="w-5 h-5 text-blue-600" />
+                    <FileText className="w-5 h-5 text-amber-500" />
                     <div>
-                      <p className="text-sm font-medium text-gray-800">
+                      <p className="text-sm font-medium text-gray-100">
                         {selectedFile.name}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-gray-400">
                         {formatFileSize(selectedFile.size)}
                       </p>
                     </div>
@@ -188,12 +188,12 @@ function App() {
             {startingScenario && uploadProgress > 0 && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Przesyłanie...</span>
-                  <span className="text-green-600 font-medium">{uploadProgress}%</span>
+                  <span className="text-gray-300">Przesyłanie...</span>
+                  <span className="text-amber-500 font-medium">{uploadProgress}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
                   <div
-                    className="h-full bg-green-600 transition-all duration-300 ease-out"
+                    className="h-full bg-gradient-to-r from-amber-600 to-amber-500 transition-all duration-300 ease-out"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -202,10 +202,10 @@ function App() {
 
             {status.type && (
               <div
-                className={`p-4 rounded-lg flex items-start space-x-3 ${
+                className={`p-4 rounded-lg border flex items-start space-x-3 ${
                   status.type === 'success'
-                    ? 'bg-green-50 text-green-800'
-                    : 'bg-red-50 text-red-800'
+                    ? 'bg-amber-950/30 border-amber-700 text-amber-300'
+                    : 'bg-red-950/30 border-red-700 text-red-300'
                 }`}
               >
                 {status.type === 'success' ? (
@@ -220,7 +220,7 @@ function App() {
             <button
               onClick={handleStartScenario}
               disabled={!selectedFile || startingScenario}
-              className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+              className="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-black font-semibold py-3 px-6 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-lg shadow-amber-900/50"
             >
               {startingScenario ? (
                 <>
@@ -237,13 +237,13 @@ function App() {
           </div>
         </div>
 
-        <p className="text-center text-gray-500 text-xs mt-4">
+        <p className="text-center text-gray-400 text-xs mt-4">
           Stworzone przez:{' '}
           <a
             href="https://procesflow.pl/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-600 hover:text-blue-700 hover:underline"
+            className="text-amber-500 hover:text-amber-400 hover:underline"
           >
             Procesflow
           </a>
