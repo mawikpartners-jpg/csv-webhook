@@ -130,7 +130,7 @@ function App() {
           <div className="text-center mb-8">
             <div className="flex justify-center mb-6">
               <img
-                src="/logo.jpg"
+                src="/image.png"
                 alt="Logo"
                 className="h-32 w-auto object-contain drop-shadow-lg"
               />
