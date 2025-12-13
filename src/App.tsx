@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { Upload, FileText, CheckCircle, AlertCircle, Loader2, Play } from 'lucide-react';
 
-const WEBHOOK_URL = 'https://n8n.procesflow.pl/webhook-test/c3a0cd8d-5382-4e0a-b063-caf91f00764c';
+const WEBHOOK_URL = 'https://n8n.procesflow.pl/webhook/c3a0cd8d-5382-4e0a-b063-caf91f00764c';
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 function App() {
