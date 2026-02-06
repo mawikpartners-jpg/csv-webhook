@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Upload, FileText, CheckCircle, AlertCircle, Loader2, Play } from 'lucide-react';
+import { Upload, FileText, CheckCircle, AlertCircle, Loader2, Play, Video } from 'lucide-react';
 
 const WEBHOOK_URL = 'https://n8n.procesflow.pl/webhook-test/c3a0cd8d-5382-4e0a-b063-caf91f00764c';
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
@@ -241,6 +241,25 @@ function App() {
                 </>
               )}
             </button>
+
+            <div className="mt-8">
+              <h2 className="text-center text-lg font-semibold mb-2" style={{ color: '#f1c876' }}>
+                📹 Tutorial - Jak korzystać z systemu
+              </h2>
+              <p className="text-center text-sm text-gray-400 mb-3">
+                Obejrzyj krótkie szkolenie pokazujące obsługę systemu wysyłki maili
+              </p>
+              <div className="rounded-xl overflow-hidden border-2 border-gray-600 bg-black">
+                <video
+                  controls
+                  className="w-full"
+                  preload="metadata"
+                >
+                  <source src="https://pub-fba33842c91c4b7c939f0b4496f120f7.r2.dev/Instrukcja%20do%20wysy%C5%82ki%20sms%C3%B3w.mp4" type="video/mp4" />
+                  Twoja przeglądarka nie obsługuje odtwarzania wideo.
+                </video>
+              </div>
+            </div>
           </div>
         </div>
 
